@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOR Breakdown — What I Will and Will Not Do</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+
+  :root {
+    --bg: #fafaf8;
+    --surface: #f3f3f0;
+    --border: #e0dfd8;
+    --border-dark: #c8c7be;
+    --text: #1a1a18;
+    --text-dim: #5a5a54;
+    --text-muted: #9a9a90;
+    --col1: #1a3a5c;
+    --col2: #1a4a2a;
+    --col3: #5c1a1a;
+    --col1-bg: #eef4fb;
+    --col2-bg: #eef6f0;
+    --col3-bg: #fbeeee;
+    --col1-border: #b8d4ee;
+    --col2-border: #b8ddc4;
+    --col3-border: #eeb8b8;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'IBM Plex Sans', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 13px;
+    line-height: 1.65;
+    padding: 40px 36px;
+    min-width: 960px;
+  }
+
+  .header {
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--border-dark);
+  }
+
+  .header h1 {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .header p {
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  col.c1 { width: 28%; }
+  col.c2 { width: 38%; }
+  col.c3 { width: 34%; }
+
+  thead th {
+    padding: 12px 16px;
+    text-align: left;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  th.h1 { background: var(--col1-bg); color: var(--col1); border-bottom: 2px solid var(--col1-border); }
+  th.h2 { background: var(--col2-bg); color: var(--col2); border-bottom: 2px solid var(--col2-border); border-left: 1px solid var(--border); }
+  th.h3 { background: var(--col3-bg); color: var(--col3); border-bottom: 2px solid var(--col3-border); border-left: 1px solid var(--border); }
+
+  tbody tr { border-bottom: 1px solid var(--border); }
+  tbody tr:hover td { background: #f5f5f2; }
+
+  td {
+    padding: 14px 16px;
+    vertical-align: top;
+    border-left: none;
+  }
+
+  td.c2, td.c3 { border-left: 1px solid var(--border); }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 5px;
+  }
+
+  .tor-text {
+    font-size: 11.5px;
+    color: var(--text-dim);
+    font-style: italic;
+    line-height: 1.6;
+    border-left: 2px solid var(--col1-border);
+    padding-left: 10px;
+  }
+
+  .plain-text {
+    font-size: 12.5px;
+    color: var(--text);
+    line-height: 1.65;
+  }
+
+  .plain-text strong {
+    color: var(--col2);
+    font-weight: 600;
+  }
+
+  .not-my-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .not-my-list li {
+    font-size: 12px;
+    color: var(--col3);
+    padding: 3px 0 3px 16px;
+    position: relative;
+    line-height: 1.55;
+  }
+
+  .not-my-list li::before {
+    content: '✗';
+    position: absolute;
+    left: 0;
+    font-size: 10px;
+    top: 4px;
+    color: #cc4444;
+  }
+
+  .section-divider td {
+    background: var(--surface);
+    padding: 8px 16px;
+    border-top: 1px solid var(--border-dark);
+    border-bottom: 1px solid var(--border-dark);
+  }
+
+  .section-divider .section-title {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .warning-bar {
+    margin-top: 28px;
+    padding: 14px 18px;
+    background: #fff8e8;
+    border: 1px solid #e8d080;
+    border-radius: 2px;
+    font-size: 12px;
+    color: #6a5000;
+    line-height: 1.75;
+  }
+
+  .warning-bar strong {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #8a6600;
+    display: block;
+    margin-bottom: 6px;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>TOR Breakdown — CIPRB–UNFPA M&amp;E Advisor</h1>
+  <p>What is written &nbsp;|&nbsp; What it actually means &nbsp;|&nbsp; What is not my responsibility</p>
+</div>
+
+<table>
+  <colgroup>
+    <col class="c1"><col class="c2"><col class="c3">
+  </colgroup>
+  <thead>
+    <tr>
+      <th class="h1">What the TOR says</th>
+      <th class="h2">What this actually means (plain language)</th>
+      <th class="h3">Not my responsibility</th>
+    </tr>
+  </thead>
+  <tbody>
+
+    <!-- SECTION: Digital Framework -->
+    <tr class="section-divider">
+      <td colspan="3"><span class="section-title">Digital Framework &amp; Data Integration</span></td>
+    </tr>
+
+    <tr>
+      <td><span class="tor-text">"Design and implement a synchronized digital M&amp;E framework to ensure data consistency and avoid duplication between CIPRB, PHD, and Bondhu."</span></td>
+      <td class="c2"><span class="plain-text">I will design <strong>one shared system</strong> so all three organizations collect data the same way, in the same place. Right now they probably use different Excel files or paper forms. I will replace that with a single digital setup so there is no confusion about whose numbers are correct.</span></td>
+      <td class="c3">
+        <ul class="not-my-list">
+          <li>Getting PHD and Bondhu to actually agree to use it — that is CIPRB/UNFPA management</li>
+          <li>Changing their internal culture or habits</li>
+          <li>Fixing data they collected before I arrived</li>
+        </ul>
+      </td>
+    </tr>
+
+    <tr>
+      <td><span class="tor-text">"Establish and oversee online live data collection mechanisms to provide real-time visibility into field-level interventions."</span></td>
+      <td class="c2"><span class="plain-text">I will set up <strong>online forms</strong> (like Google Forms but more powerful — Kobo/ODK) so staff enter data on their phone or laptop as things happen. This data will appear live on a dashboard. No more waiting for monthly Excel reports.</span></td>
+      <td class="c3">
+        <ul class="not-my-list">
+          <li>Making sure staff actually open the form and fill it in every day</li>
+          <li>Following up if a partner goes silent for two weeks — that is CIPRB's management role</li>
+          <li>Internet or phone access issues at partner locations</li>
+        </ul>
+      </td>
+    </tr>
+
+    <tr>
+      <td><span class="tor-text">"Develop and deploy digital baseline survey tools for online use; lead the M&amp;E execution of baseline assessments."</span></td>
+      <td class="c2"><span class="plain-text">I will build an <strong>online survey</strong> that partners fill in to capture the starting point — where things stand before the project fully runs. I will design the questions, set up the form, and analyze the results. I will not go to the field. Partners fill it in online.</span></td>
+      <td class="c3">
+        <ul class="not-my-list">
+          <li>Ensuring 100% response rate from all partners — I cannot force submissions</li>
+          <li>Validating clinical accuracy of what partners enter</li>
+          <li>Chasing non-responding partners — that goes up to UNFPA focal point</li>
+        </ul>
+      </td>
+    </tr>
+
+    <!-- SECTION: Automated Reporting -->
+    <tr class="section-divider">
+      <td colspan="3"><span class="section-title">Automated Reporting &amp; Visualization</span></td>
+    </tr>
+
+    <tr>
+      <td><span class="tor-text">"Develop standardized reporting templates directly linked to M&amp;E tools to ensure seamless data transition from collection to analysis."</span></td>
+      <td class="c2"><span class="plain-text">I will build <strong>report templates that fill themselves</strong> by pulling data from the system automatically. Nobody will need to copy-paste numbers from one spreadsheet to another. The template connects to the live data.</span></td>
+      <td class="c3">
+        <ul class="not-my-list">
+          <li>Approving the final report format — UNFPA focal point must sign off</li>
+          <li>Providing CIPRB logos, branding, colour schemes — they supply those</li>
+        </ul>
+      </td>
+    </tr>
+
+    <tr>
+      <td><span class="tor-text">"Design systems for auto-generated monthly reports, dynamic infographics, and 'One-Pager' executive summaries."</span></td>
+      <td class="c2"><span class="plain-text">Every month, the system will <strong>produce a report by itself</strong> — no manual work needed. I will also design a one-page summary for senior people (donors, government) that shows the key numbers visually. Clean, simple, no jargon.</span></td>
+      <td class="c3">
+        <ul class="not-my-list">
+          <li>Writing the narrative sections that require human judgment about what happened in the field</li>
+          <li>Getting the monthly report approved and distributed — that is CIPRB's communication role</li>
+        </ul>
+      </td>
+    </tr>
+
+    <tr>
+      <td><span class="tor-text">"Create a project-wide PowerPoint outline template for all MPDSR and fistula-related reviews."</span></td>
+      <td class="c2"><span class="plain-text">I will build a <strong>standard slide template</strong> so every review meeting looks the same and pulls from real data. No one has to build a new PowerPoint from scratch every time. They open the template, the numbers are already there.</span></td>
+      <td class="c3">
+        <ul class="not-my-list">
+          <li>Presenting in the review meetings — that is CIPRB health staff</li>
+          <li>Clinical interpretation of MPDSR findings — I need a CIPRB health officer to validate those sections</li>
+        </ul>
+      </td>
+    </tr>
+
+    <!-- SECTION: Campaign Tracking -->
+    <tr class="section-divider">
+      <td colspan="3"><span class="section-title">Campaign &amp; Routine Tracking</span></td>
+    </tr>
+
+    <tr>
+      <td><span class="tor-text">"Develop a specialized tracking module to monitor the progress, reach, and follow-up of Fistula Campaigns on a daily/regular basis."</span></td>
+      <td class="c2"><span class="plain-text">I will build a <strong>dedicated tracker</strong> — like a live log — just for fistula campaign activities. It will show how many people were reached today, which sites did what, and whether follow-ups happened. Updated daily by field staff, visible to management in real time.</span></td>
+      <td class="c3">
+        <ul class="not-my-list">
+          <li>Running or attending fistula campaigns</li>
+          <li>Ensuring field staff enter data daily — CIPRB supervisors do that</li>
+          <li>Medical follow-up decisions based on the data</li>
+        </ul>
+      </td>
+    </tr>
+
+    <tr>
+      <td><span class="tor-text">"Implement digital logs for routine project activities to ensure timely execution and accountability."</span></td>
+      <td class="c2"><span class="plain-text">I will set up a simple <strong>daily digital log</strong> — like a check-in form — where staff record what they did. This creates an accountability trail and helps management spot if something is falling behind before it becomes a problem.</span></td>
+      <td class="c3">
+        <ul class="not-my-list">
+          <li>Making staff fill in the log — that is a management function</li>
+          <li>Investigating why an activity did not happen — I flag it, CIPRB investigates</li>
+        </ul>
+      </td>
+    </tr>
+
+    <!-- SECTION: Capacity Building -->
+    <tr class="section-divider">
+      <td colspan="3"><span class="section-title">Capacity Building &amp; Knowledge Management</span></td>
+    </tr>
+
+    <tr>
+      <td><span class="tor-text">"Conduct technical orientation sessions for CIPRB, PHD, and Bondhu project staff on effective use of digital M&amp;E tools."</span></td>
+      <td class="c2"><span class="plain-text">I will <strong>run training sessions</strong> — in person or online — and show all partner staff how to use the tools I built. I will provide written guides they can refer to afterward. One round of training per organization.</span></td>
+      <td class="c3">
+        <ul class="not-my-list">
+          <li>Guaranteeing staff retain and apply what they learned</li>
+          <li>Running repeat training sessions if partners do not show up the first time — one round is my scope</li>
+          <li>Ensuring organizations release staff to attend on scheduled dates</li>
+        </ul>
+      </td>
+    </tr>
+
+    <tr>
+      <td><span class="tor-text">"Translate raw digital data into knowledge products to support policy advocacy and evidence generation."</span></td>
+      <td class="c2"><span class="plain-text">I will take the numbers from the system and turn them into <strong>readable documents</strong> — summaries, briefs, infographics — that can be shown to government officials or donors to make a case for the project's impact.</span></td>
+      <td class="c3">
+        <ul class="not-my-list">
+          <li>Advocacy itself — using the documents in meetings or negotiations</li>
+          <li>Getting government sign-off or policy uptake</li>
+          <li>Writing documents that require clinical expertise beyond the data</li>
+        </ul>
+      </td>
+    </tr>
+
+    <!-- SECTION: Deliverables -->
+    <tr class="section-divider">
+      <td colspan="3"><span class="section-title">Deliverables — What I Will Hand Over</span></td>
+    </tr>
+
+    <tr>
+      <td><span class="tor-text">"A fully functional online dashboard and set of digital tools adopted by all partners."</span></td>
+      <td class="c2"><span class="plain-text">I will deliver a <strong>working dashboard and working forms</strong>. I will train all partner staff on how to use them. The dashboard will be live and pulling real data by the time I hand over.</span></td>
+      <td class="c3">
+        <ul class="not-my-list">
+          <li>"Adopted" means I trained them and the tools work — it does not mean I can guarantee daily usage after I leave</li>
+          <li>Hosting and server maintenance after August 10 — UNFPA or CIPRB IT takes over</li>
+        </ul>
+      </td>
+    </tr>
+
+    <tr>
+      <td><span class="tor-text">"Baseline tools and Report: comprehensive analysis using new digital tools, and infographics."</span></td>
+      <td class="c2"><span class="plain-text">I will deliver the <strong>online baseline form, the cleaned dataset, a written analysis report, and infographics</strong> showing key findings. This gives the project a documented starting point to measure future progress against.</span></td>
+      <td class="c3">
+        <ul class="not-my-list">
+          <li>Baseline quality depends on what partners submit — if they submit incomplete data, the report reflects that and I document it clearly</li>
+          <li>Clinical interpretation of health-specific baseline findings — CIPRB health staff validate those</li>
+        </ul>
+      </td>
+    </tr>
+
+    <tr>
+      <td><span class="tor-text">"Training Log: summary of staff orientations conducted and competency levels achieved."</span></td>
+      <td class="c2"><span class="plain-text">I will keep a <strong>written record</strong> of every training session — who attended, what was covered, and a simple before/after competency check to show whether staff understood the tools.</span></td>
+      <td class="c3">
+        <ul class="not-my-list">
+          <li>Competency after I leave — the log covers the training period only</li>
+          <li>Ensuring absentees get trained — I document who missed, CIPRB arranges makeup</li>
+        </ul>
+      </td>
+    </tr>
+
+    <tr>
+      <td><span class="tor-text">"Campaign Tracker: real-time monitoring log for Fistula outreach and medical interventions."</span></td>
+      <td class="c2"><span class="plain-text">I will deliver a <strong>live tracking tool</strong> specifically for fistula campaigns — showing reach, follow-up, and intervention status in real time. Staff enter data, management sees it instantly.</span></td>
+      <td class="c3">
+        <ul class="not-my-list">
+          <li>Medical decisions based on tracker data — that is clinical staff</li>
+          <li>Data entry into the tracker — that is field staff's daily responsibility</li>
+        </ul>
+      </td>
+    </tr>
+
+  </tbody>
+</table>
+
+<div class="warning-bar">
+  <strong>Before signing — two things must be clarified in writing</strong>
+  1. <strong>Who owns the dashboard infrastructure</strong> — UNFPA server or CIPRB server? This must be confirmed before I write any code. Building on the wrong host means rebuilding later, and that will not be my responsibility. &nbsp;&nbsp;
+  2. <strong>"Adopted by all partners" needs a definition</strong> — I will train all staff and the tools will be live. Ongoing daily usage after my contract ends is a management responsibility, not a deliverable I can guarantee.
+</div>
+
+</body>
+</html>
